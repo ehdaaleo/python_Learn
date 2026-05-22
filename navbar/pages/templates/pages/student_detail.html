@@ -1,0 +1,65 @@
+{% extends "pages/base.html" %}
+
+{% block title %}Student {{ student.id }} | Navbar Task{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <div class="title-row">
+        <h1>Student {{ student.id }}</h1>
+        <div class="actions">
+            <a class="button-link" href="{% url 'edit_student' student.id %}">Edit student</a>
+            <a class="button-link danger-button" href="{% url 'delete_student' student.id %}">Delete student</a>
+        </div>
+    </div>
+
+    <div class="details">
+        {% if student.image %}
+            <img class="profile-photo" src="{{ student.image.url }}" alt="Student {{ student.id }}">
+        {% endif %}
+        <p><strong>Phone:</strong> {{ student.phone }}</p>
+        <p><strong>Age:</strong> {{ student.age }}</p>
+        <p><strong>Gender:</strong> {{ student.gender }}</p>
+        <p><strong>Address:</strong> {{ student.address }}</p>
+        <p><strong>Level:</strong> {{ student.level }}</p>
+    </div>
+
+    <h2>Courses and grades</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Course</th>
+                <th>Hours</th>
+                <th>Level</th>
+                <th>Teacher</th>
+                <th>Grade</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in student.student_courses.all %}
+                <tr>
+                    <td>{{ item.course.name }}</td>
+                    <td>{{ item.course.hours }}</td>
+                    <td>{{ item.course.level }}</td>
+                    <td>{{ item.course.teacher.name }}</td>
+                    <td>{{ item.grade }}</td>
+                    <td>
+                        <a class="danger-link" href="{% url 'remove_student_course' student.id item.id %}">Remove</a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="6">No courses yet.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2>Add course with grade</h2>
+    <form method="post" class="simple-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Add course</button>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "pages/base.html" %}
+
+{% block title %}{{ title }} | Navbar Task{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <h1>{{ title }}</h1>
+    <p>Are you sure you want to delete this?</p>
+    <p><strong>{{ object }}</strong></p>
+
+    <form method="post" class="delete-form">
+        {% csrf_token %}
+        <button type="submit" class="danger-button">Yes, delete</button>
+
+        {% if cancel_id %}
+            <a href="{% url cancel_url cancel_id %}">Cancel</a>
+        {% else %}
+            <a href="{% url cancel_url %}">Cancel</a>
+        {% endif %}
+    </form>
+</section>
+{% endblock %}

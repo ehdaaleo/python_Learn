@@ -1,0 +1,51 @@
+{% extends "pages/base.html" %}
+
+{% block title %}Teachers | Navbar Task{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <div class="title-row">
+        <h1>Teachers</h1>
+        <a class="button-link" href="{% url 'add_teacher' %}">Add teacher</a>
+    </div>
+
+    <form method="get" class="filter-form">
+        <input type="number" name="id" placeholder="ID" value="{{ request.GET.id }}">
+        <input type="text" name="name" placeholder="Name" value="{{ request.GET.name }}">
+        <input type="number" name="age" placeholder="Age" value="{{ request.GET.age }}">
+        <input type="number" name="salary" placeholder="Salary" value="{{ request.GET.salary }}">
+        <button type="submit">Filter</button>
+        <a href="{% url 'teachers' %}">Clear</a>
+    </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Salary</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for teacher in teachers %}
+                <tr>
+                    <td>{{ teacher.id }}</td>
+                    <td>{{ teacher.name }}</td>
+                    <td>{{ teacher.age }}</td>
+                    <td>{{ teacher.salary }}</td>
+                    <td class="actions">
+                        <a href="{% url 'edit_teacher' teacher.id %}">Edit</a>
+                        <a class="danger-link" href="{% url 'delete_teacher' teacher.id %}">Delete</a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="5">No teachers found.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

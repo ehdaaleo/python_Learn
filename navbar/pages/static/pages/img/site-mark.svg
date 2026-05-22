@@ -1,0 +1,17 @@
+<svg width="420" height="420" viewBox="0 0 420 420" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+    <title id="title">Website navigation illustration</title>
+    <desc id="desc">A simple browser window with a highlighted navigation bar.</desc>
+    <rect width="420" height="420" rx="52" fill="#E8F5F2"/>
+    <rect x="58" y="92" width="304" height="236" rx="24" fill="#FFFFFF" stroke="#14213D" stroke-width="10"/>
+    <rect x="58" y="92" width="304" height="58" rx="24" fill="#0F766E"/>
+    <path d="M58 126C58 107.222 73.2223 92 92 92H328C346.778 92 362 107.222 362 126V150H58V126Z" fill="#0F766E"/>
+    <circle cx="94" cy="121" r="9" fill="#F59E0B"/>
+    <circle cx="124" cy="121" r="9" fill="#FFFFFF"/>
+    <circle cx="154" cy="121" r="9" fill="#BEE3DB"/>
+    <rect x="92" y="186" width="122" height="18" rx="9" fill="#14213D"/>
+    <rect x="92" y="222" width="236" height="14" rx="7" fill="#D9E2EC"/>
+    <rect x="92" y="252" width="180" height="14" rx="7" fill="#D9E2EC"/>
+    <rect x="252" y="178" width="76" height="76" rx="16" fill="#F59E0B"/>
+    <path d="M274 216L287 229L310 202" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="92" y="286" width="94" height="22" rx="11" fill="#0F766E"/>
+</svg>

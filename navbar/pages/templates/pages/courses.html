@@ -1,0 +1,69 @@
+{% extends "pages/base.html" %}
+
+{% block title %}Courses | Navbar Task{% endblock %}
+
+{% block content %}
+<section class="page-section">
+    <div class="title-row">
+        <h1>Courses</h1>
+        <a class="button-link" href="{% url 'add_course' %}">Add course</a>
+    </div>
+
+    <form method="get" class="filter-form">
+        <input type="number" name="id" placeholder="ID" value="{{ request.GET.id }}">
+        <input type="text" name="name" placeholder="Name" value="{{ request.GET.name }}">
+        <input type="number" name="hours" placeholder="Hours" value="{{ request.GET.hours }}">
+        <select name="level">
+            <option value="">Level</option>
+            <option value="L1" {% if request.GET.level == "L1" %}selected{% endif %}>L1</option>
+            <option value="L2" {% if request.GET.level == "L2" %}selected{% endif %}>L2</option>
+            <option value="L3" {% if request.GET.level == "L3" %}selected{% endif %}>L3</option>
+            <option value="L4" {% if request.GET.level == "L4" %}selected{% endif %}>L4</option>
+            <option value="L5" {% if request.GET.level == "L5" %}selected{% endif %}>L5</option>
+            <option value="L6" {% if request.GET.level == "L6" %}selected{% endif %}>L6</option>
+        </select>
+        <input type="text" name="teacher" placeholder="Teacher" value="{{ request.GET.teacher }}">
+        <button type="submit">Filter</button>
+        <a href="{% url 'courses' %}">Clear</a>
+    </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Hours</th>
+                <th>Level</th>
+                <th>Teacher</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for course in courses %}
+                <tr>
+                    <td>{{ course.id }}</td>
+                    <td>{{ course.name }}</td>
+                    <td>{{ course.hours }}</td>
+                    <td>{{ course.level }}</td>
+                    <td>
+                        {% if course.teacher %}
+                            {{ course.teacher.name }}
+                        {% else %}
+                            No teacher
+                        {% endif %}
+                    </td>
+                    <td class="actions">
+                        <a href="{% url 'assign_teacher' course.id %}">Assign teacher</a>
+                        <a href="{% url 'edit_course' course.id %}">Edit</a>
+                        <a class="danger-link" href="{% url 'delete_course' course.id %}">Delete</a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="6">No courses found.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

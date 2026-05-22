@@ -1,0 +1,15 @@
+{% extends "pages/base.html" %}
+{% load static %}
+
+{% block title %}Home | Navbar Task{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <p class="eyebrow">Django first task</p>
+        <h1>Home</h1>
+        <p>Welcome to a simple Django page </p>
+    </div>
+    <img class="hero-image" src="{% static 'pages/img/site-mark.svg' %}" alt="Decorative website illustration">
+</section>
+{% endblock %}
